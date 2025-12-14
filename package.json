@@ -1,0 +1,31 @@
+{
+  "name": "lll-humanoid-web-pilot",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Humanoid control web app",
+  "scripts": {
+    "dev": "lcomedy dev",
+    "build": "lcomedy build",
+    "test": "lcomedy test"
+  },
+  "keywords": [
+    "react",
+    "humanoid"
+  ],
+  "author": "Lang-lll",
+  "license": "MIT",
+  "devDependencies": {
+    "@esbuild/win32-x64": "^0.27.1",
+    "@l-comedy/core": "0.1.0",
+    "@rspack/binding-win32-x64-msvc": "^1.6.7",
+    "@types/react": "^19.2.3",
+    "@types/react-dom": "^19.2.3"
+  },
+  "dependencies": {
+    "antd-mobile": "^5.42.1",
+    "antd-mobile-icons": "^0.3.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "react-router": "^7.10.1"
+  }
+}
