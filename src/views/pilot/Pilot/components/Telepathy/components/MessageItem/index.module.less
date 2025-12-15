@@ -1,0 +1,29 @@
+.message-item {
+  margin-left: 64px;
+  text-align: right;
+  word-break: break-word;
+
+  & > div {
+    display: inline-block;
+    width: auto;
+    max-width: 100%;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background-color: var(--adm-color-wathet);
+    text-align: left;
+  }
+
+  & + & {
+    margin-top: 16px;
+  }
+}
+
+.message-item-left {
+  margin-right: 64px;
+  margin-left: 0;
+  text-align: left;
+
+  & > div {
+    background-color: white;
+  }
+}

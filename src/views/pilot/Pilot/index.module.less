@@ -1,6 +1,15 @@
 .pilot-tabs-container {
-  position: fixed;
-  top: 0;
-  right: 0;
-  left: 0;
+  & > :global(.adm-capsule-tabs-header) {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    background-color: white;
+  }
+
+  & > :global(.adm-capsule-tabs-content)::before {
+    content: '';
+    display: block;
+    height: 61px;
+  }
 }

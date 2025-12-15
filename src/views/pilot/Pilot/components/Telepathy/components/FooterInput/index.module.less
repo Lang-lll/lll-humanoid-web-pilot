@@ -1,0 +1,27 @@
+.footer-input-container {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: white;
+  padding: 16px;
+  border-top: 1px solid #eee;
+}
+
+.footer-input-body {
+  display: flex;
+  align-items: start;
+
+  & > div {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    margin-right: 16px;
+
+    & > textarea {
+      padding: 8px;
+      border: 1px solid #eee;
+      border-radius: 4px;
+    }
+  }
+}
