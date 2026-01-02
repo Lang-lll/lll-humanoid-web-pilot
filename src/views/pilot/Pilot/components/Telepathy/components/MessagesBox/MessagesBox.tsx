@@ -1,22 +1,51 @@
 import { Tag } from 'antd-mobile'
 import MessageItem from '../MessageItem'
-import type { MessagesDataItem } from '../../types'
+import type { MessageDataItem } from '@/views/pilot/Pilot/types'
 
-export default function MessagesBox() {
+export interface MessagesBoxProps {
+  messages?: MessageDataItem[]
+}
+
+export default function MessagesBox(props: MessagesBoxProps) {
+  const { messages } = props
+
+  function renderMessage(data: MessageDataItem['data']) {
+    switch (data.type) {
+      case 'text':
+        return data.data
+      case 'tts':
+        return data.data
+      case 'motion':
+        return (
+          <>
+            <span style={{ marginRight: '2px' }}>动作:</span>
+            <Tag color="primary" fill="outline">
+              {data.action_id}
+            </Tag>
+          </>
+        )
+      case 'wait':
+        return (
+          <>
+            <span style={{ marginRight: '2px' }}>等待:</span>
+            <Tag fill="outline">{data.duration}</Tag>
+          </>
+        )
+      default:
+        return null
+    }
+  }
+
   return (
     <div>
-      <MessageItem>test</MessageItem>
-      <MessageItem direction="left">test</MessageItem>
-      <MessageItem direction="left">
-        <span style={{ marginRight: '2px' }}>等待:</span>
-        <Tag fill="outline">1s</Tag>
-      </MessageItem>
-      <MessageItem direction="left">
-        <span style={{ marginRight: '2px' }}>动作:</span>
-        <Tag color="primary" fill="outline">
-          test
-        </Tag>
-      </MessageItem>
+      {messages?.map((item) => (
+        <MessageItem
+          key={item.id}
+          direction={item.source === 'humanoid' ? 'left' : 'right'}
+        >
+          {renderMessage(item.data)}
+        </MessageItem>
+      ))}
     </div>
   )
 }

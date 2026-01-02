@@ -1,9 +1,12 @@
+import { useMessages } from './hooks/useMessages'
 import { SafeArea, CapsuleTabs } from 'antd-mobile'
 import JointPolit from './components/JointPilot'
 import Telepathy from './components/Telepathy'
 import styles from './index.module.less'
 
 export default function Pilot() {
+  const { messages, addPilotTextMessage } = useMessages()
+
   return (
     <div>
       <CapsuleTabs className={styles.pilotTabsContainer}>
@@ -12,7 +15,10 @@ export default function Pilot() {
         </CapsuleTabs.Tab>
 
         <CapsuleTabs.Tab key="telepathy" title="消息" destroyOnClose>
-          <Telepathy />
+          <Telepathy
+            messages={messages}
+            addPilotTextMessage={addPilotTextMessage}
+          />
         </CapsuleTabs.Tab>
       </CapsuleTabs>
 
