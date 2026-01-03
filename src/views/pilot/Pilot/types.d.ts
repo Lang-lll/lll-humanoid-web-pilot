@@ -36,14 +36,17 @@ export interface MessageWaitDataItem {
 
 export interface MessageClientItem {
   id: string
+  type: string
   data: MessageTTSDataItem | MessageMotionDataItem | MessageWaitDataItem
   timestamp: string
+  source: 'pilot' | 'humanoid'
 }
 
 export interface WebsocketMessageMap {
   tts: MessageClientItem
   motion: MessageClientItem
   wait: MessageClientItem
+  text: MessageClientItem
 }
 
 export type AddPilotTextMessage = (data: MessageTextDataItem) => void

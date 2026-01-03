@@ -10,7 +10,7 @@ import type {
 
 export function useMessages(): {
   messages: MessageDataItem[]
-  addHumanoidMessage: (data: MessageClientItem) => void
+  addMessage: (data: MessageClientItem) => void
   addPilotTextMessage: AddPilotTextMessage
 } {
   const [messages, setMessages] = useState<MessageDataItem[]>([])
@@ -32,11 +32,13 @@ export function useMessages(): {
 
     ws.connect()
 
-    ws.on('tts', addHumanoidMessage)
+    ws.on('tts', addMessage)
 
-    ws.on('motion', addHumanoidMessage)
+    ws.on('motion', addMessage)
 
-    ws.on('wait', addHumanoidMessage)
+    ws.on('wait', addMessage)
+
+    ws.on('text', addMessage)
 
     wsRef.current = ws
 
@@ -46,10 +48,10 @@ export function useMessages(): {
     }
   }, [])
 
-  function addHumanoidMessage(data: MessageClientItem) {
+  function addMessage(data: MessageClientItem) {
     setMessages((currentMessages) =>
       currentMessages.concat([
-        { id: data.id, source: 'humanoid', data: data.data },
+        { id: data.id, source: data.source, data: data.data },
       ])
     )
   }
@@ -59,25 +61,12 @@ export function useMessages(): {
       return
     }
 
-    // TODO: 真正的成功
-    const success = wsRef.current.send(JSON.stringify(data))
-
-    if (success) {
-      setMessages((currentMessages) =>
-        currentMessages.concat([
-          {
-            id: `msg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
-            source: 'pilot',
-            data: data,
-          },
-        ])
-      )
-    }
+    wsRef.current.send(JSON.stringify(data))
   }
 
   return {
     messages,
-    addHumanoidMessage,
+    addMessage,
     addPilotTextMessage,
   }
 }
