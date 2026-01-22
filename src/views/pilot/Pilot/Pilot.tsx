@@ -1,5 +1,6 @@
 import { useMessages } from './hooks/useMessages'
 import { SafeArea, CapsuleTabs } from 'antd-mobile'
+import Header from './components/Header'
 import JointPolit from './components/JointPilot'
 import Telepathy from './components/Telepathy'
 import styles from './index.module.less'
@@ -9,6 +10,7 @@ export default function Pilot() {
 
   return (
     <div>
+      <Header />
       <CapsuleTabs className={styles.pilotTabsContainer}>
         <CapsuleTabs.Tab key="joint" title="关节" destroyOnClose>
           <JointPolit />

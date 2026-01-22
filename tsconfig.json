@@ -25,7 +25,7 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
 
-    "paths": { "@/*": ["src/*"] }
+    "paths": { "@/*": ["src/*"], "@@/*": [".comedy/*"] }
   },
   "include": ["src/**/*", ".comedy/**/*"],
   "exclude": ["node_modules", "dist"]

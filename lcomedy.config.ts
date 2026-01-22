@@ -1,7 +1,7 @@
 import { defineConfig } from '@l-comedy/core'
 
 export default defineConfig({
-  plugins: ['route'],
+  plugins: ['route', 'redux-toolkit'],
   port: 9000,
   html: {
     title: 'Humanoid pilot',
