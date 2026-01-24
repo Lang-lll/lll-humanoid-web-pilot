@@ -21,8 +21,8 @@ importers:
         specifier: ^2.5.1
         version: 2.5.1
       lll-websocket:
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.1
+        version: 0.1.1
       react:
         specifier: ^19.2.3
         version: 19.2.3
@@ -2331,8 +2331,8 @@ packages:
   lines-and-columns@1.2.4:
     resolution: {integrity: sha512-7ylylesZQ/PV29jhEDl3Ufjo6ZX7gCqJr5F7PKrqc93v7fzSymt1BpwEU8nAUXs8qzzvqhbjhK5QZg6Mt/HkBg==}
 
-  lll-websocket@0.1.0:
-    resolution: {integrity: sha512-meawh7aXD/3WZPF2Yt5rN5hxSwsV8mxWDLxRLf8PcNwxiNcuZB6rKCdDISFVCH1b3qOX2teUqwBo0eVgxGJigw==}
+  lll-websocket@0.1.1:
+    resolution: {integrity: sha512-fkombuaAtKPnZRZk+JZBCaxf8/g2ZA6LRrDL65AOwjneEbx3v2eXlOg4Vo7PGxiKUwPdVqtcMGIQ44F2zV9rfA==}
 
   load-tsconfig@0.2.5:
     resolution: {integrity: sha512-IXO6OCs9yg8tMKzfPZ1YmheJbZCiEsnBdcB03l0OcfK9prKnJb96siuHCr5Fl37/yo9DnKU+TLpxzTUspw9shg==}
@@ -6422,7 +6422,7 @@ snapshots:
 
   lines-and-columns@1.2.4: {}
 
-  lll-websocket@0.1.0: {}
+  lll-websocket@0.1.1: {}
 
   load-tsconfig@0.2.5:
     optional: true

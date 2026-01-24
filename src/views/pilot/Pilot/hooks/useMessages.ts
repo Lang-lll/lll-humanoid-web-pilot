@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
+import { useAppDispatch } from '@@/exports'
 import { WSCore } from 'lll-websocket'
+import { updateStatus } from '@/store/slice/humanoid'
 import type {
   MessageDataItem,
   MessageTextDataItem,
@@ -10,11 +12,14 @@ import type {
 
 export function useMessages(): {
   messages: MessageDataItem[]
+  messageWakeUp: () => void
+  messageSleep: () => void
   addMessage: (data: MessageClientItem) => void
   addPilotTextMessage: AddPilotTextMessage
 } {
   const [messages, setMessages] = useState<MessageDataItem[]>([])
   const wsRef = useRef<WSCore<WebsocketMessageMap> | null>(null)
+  const dispatch = useAppDispatch()
 
   useEffect(() => {
     const ws = new WSCore<WebsocketMessageMap>({
@@ -32,6 +37,17 @@ export function useMessages(): {
 
     ws.connect()
 
+    ws.on('open', () => {
+      setTimeout(() => {
+        ws.send(
+          JSON.stringify({
+            type: 'publish_status',
+          }),
+        )
+      })
+    })
+
+    // FIXME: 都是action消息
     ws.on('tts', addMessage)
 
     ws.on('motion', addMessage)
@@ -39,6 +55,12 @@ export function useMessages(): {
     ws.on('wait', addMessage)
 
     ws.on('text', addMessage)
+
+    ws.on('morning', addMessage)
+
+    ws.on('publish_status', (data) => {
+      dispatch(updateStatus(data.data.status))
+    })
 
     wsRef.current = ws
 
@@ -52,7 +74,7 @@ export function useMessages(): {
     setMessages((currentMessages) =>
       currentMessages.concat([
         { id: data.id, source: data.source, data: data.data },
-      ])
+      ]),
     )
   }
 
@@ -64,8 +86,26 @@ export function useMessages(): {
     wsRef.current.send(JSON.stringify(data))
   }
 
+  function messageWakeUp() {
+    if (!wsRef.current) {
+      return
+    }
+
+    wsRef.current.send(JSON.stringify({ type: 'wake_up' }))
+  }
+
+  function messageSleep() {
+    if (!wsRef.current) {
+      return
+    }
+
+    wsRef.current.send(JSON.stringify({ type: 'sleep' }))
+  }
+
   return {
     messages,
+    messageWakeUp,
+    messageSleep,
     addMessage,
     addPilotTextMessage,
   }

@@ -3,10 +3,12 @@ import { SafeArea, CapsuleTabs } from 'antd-mobile'
 import Header from './components/Header'
 import JointPolit from './components/JointPilot'
 import Telepathy from './components/Telepathy'
+import Command from './components/Command'
 import styles from './index.module.less'
 
 export default function Pilot() {
-  const { messages, addPilotTextMessage } = useMessages()
+  const { messages, addPilotTextMessage, messageWakeUp, messageSleep } =
+    useMessages()
 
   return (
     <div>
@@ -21,6 +23,10 @@ export default function Pilot() {
             messages={messages}
             addPilotTextMessage={addPilotTextMessage}
           />
+        </CapsuleTabs.Tab>
+
+        <CapsuleTabs.Tab key="command" title="指令">
+          <Command onWakeUp={messageWakeUp} onSleep={messageSleep} />
         </CapsuleTabs.Tab>
       </CapsuleTabs>
 

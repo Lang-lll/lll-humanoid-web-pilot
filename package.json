@@ -19,7 +19,7 @@
     "antd-mobile": "^5.42.1",
     "antd-mobile-icons": "^0.3.0",
     "classnames": "^2.5.1",
-    "lll-websocket": "^0.1.0",
+    "lll-websocket": "^0.1.1",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "react-redux": "^9.2.0",

@@ -31,6 +31,8 @@ export default function MessagesBox(props: MessagesBoxProps) {
             <Tag fill="outline">{data.duration}</Tag>
           </>
         )
+      case 'morning':
+        return `想法: ${data.data}`
       default:
         return null
     }

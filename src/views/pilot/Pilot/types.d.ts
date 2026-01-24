@@ -1,3 +1,5 @@
+import { HUMANOID_STATUS } from './constants'
+
 export interface MessageDataItem {
   id: string
   source: 'pilot' | 'humanoid'
@@ -6,6 +8,7 @@ export interface MessageDataItem {
     | MessageMotionDataItem
     | MessageWaitDataItem
     | MessageTextDataItem
+    | MessageMorningDataItem
 }
 
 export interface MessageTTSDataItem {
@@ -34,10 +37,24 @@ export interface MessageWaitDataItem {
   reason: string
 }
 
+export interface MessageMorningDataItem {
+  type: 'morning'
+  data: string
+}
+
+export interface MessagePublishStatusDataItem {
+  type: 'publish_status'
+  status: HUMANOID_STATUS
+}
+
 export interface MessageClientItem {
   id: string
   type: string
-  data: MessageTTSDataItem | MessageMotionDataItem | MessageWaitDataItem
+  data:
+    | MessageTTSDataItem
+    | MessageMotionDataItem
+    | MessageWaitDataItem
+    | MessageMorningDataItem
   timestamp: string
   source: 'pilot' | 'humanoid'
 }
@@ -47,6 +64,9 @@ export interface WebsocketMessageMap {
   motion: MessageClientItem
   wait: MessageClientItem
   text: MessageClientItem
+  morning: MessageClientItem
+  publish_status: { data: MessagePublishStatusDataItem }
+  open: { type: 'open' }
 }
 
 export type AddPilotTextMessage = (data: MessageTextDataItem) => void
