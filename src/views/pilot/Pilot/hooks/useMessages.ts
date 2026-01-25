@@ -4,8 +4,10 @@ import { WSCore } from 'lll-websocket'
 import { updateStatus } from '@/store/slice/humanoid'
 import type {
   MessageDataItem,
-  MessageTextDataItem,
+  MessageActionTextDataItem,
   MessageClientItem,
+  MessageActionDataItem,
+  MessageThinkingDataItem,
   WebsocketMessageMap,
   AddPilotTextMessage,
 } from '../types'
@@ -14,7 +16,11 @@ export function useMessages(): {
   messages: MessageDataItem[]
   messageWakeUp: () => void
   messageSleep: () => void
-  addMessage: (data: MessageClientItem) => void
+  addMessage: (
+    data:
+      | MessageClientItem<MessageActionDataItem>
+      | MessageClientItem<MessageThinkingDataItem>,
+  ) => void
   addPilotTextMessage: AddPilotTextMessage
 } {
   const [messages, setMessages] = useState<MessageDataItem[]>([])
@@ -47,19 +53,12 @@ export function useMessages(): {
       })
     })
 
-    // FIXME: 都是action消息
-    ws.on('tts', addMessage)
+    ws.on('action', addMessage)
 
-    ws.on('motion', addMessage)
-
-    ws.on('wait', addMessage)
-
-    ws.on('text', addMessage)
-
-    ws.on('morning', addMessage)
+    ws.on('thinking', addMessage)
 
     ws.on('publish_status', (data) => {
-      dispatch(updateStatus(data.data.status))
+      dispatch(updateStatus(data.data.data.status))
     })
 
     wsRef.current = ws
@@ -70,7 +69,11 @@ export function useMessages(): {
     }
   }, [])
 
-  function addMessage(data: MessageClientItem) {
+  function addMessage(
+    data:
+      | MessageClientItem<MessageActionDataItem>
+      | MessageClientItem<MessageThinkingDataItem>,
+  ) {
     setMessages((currentMessages) =>
       currentMessages.concat([
         { id: data.id, source: data.source, data: data.data },
@@ -78,7 +81,7 @@ export function useMessages(): {
     )
   }
 
-  function addPilotTextMessage(data: MessageTextDataItem) {
+  function addPilotTextMessage(data: MessageActionTextDataItem) {
     if (!wsRef.current) {
       return
     }

@@ -3,69 +3,75 @@ import { HUMANOID_STATUS } from './constants'
 export interface MessageDataItem {
   id: string
   source: 'pilot' | 'humanoid'
-  data:
-    | MessageTTSDataItem
-    | MessageMotionDataItem
-    | MessageWaitDataItem
-    | MessageTextDataItem
-    | MessageMorningDataItem
+  data: MessageActionDataItem | MessageThinkingDataItem
 }
 
-export interface MessageTTSDataItem {
+export interface MessageActionTTSDataItem {
   type: 'tts'
   data: string
   emotion: string
   speed: number
 }
 
-export interface MessageTextDataItem {
+export interface MessageActionTextDataItem {
   type: 'text'
   data: string
 }
 
-export interface MessageMotionDataItem {
+export interface MessageActionMotionDataItem {
   type: 'motion'
   action_id: string
   intensity: number
   speed: number
-  action_data: any
+  action_data: {
+    duration: number
+    frames: Array<{
+      time: number
+      joints: Record<string, any>
+    }>
+  }
 }
 
-export interface MessageWaitDataItem {
+export interface MessageActionWaitDataItem {
   type: 'wait'
   duration: number
   reason: string
 }
 
-export interface MessageMorningDataItem {
-  type: 'morning'
-  data: string
+export interface MessageActionDataItem {
+  type: 'action'
+  data:
+    | MessageActionTTSDataItem
+    | MessageActionMotionDataItem
+    | MessageActionWaitDataItem
+    | MessageActionTextDataItem
+}
+
+export interface MessageThinkingDataItem {
+  type: 'thinking'
+  data: {
+    type: string
+    text: string
+  }
 }
 
 export interface MessagePublishStatusDataItem {
   type: 'publish_status'
-  status: HUMANOID_STATUS
+  data: { status: HUMANOID_STATUS }
 }
 
-export interface MessageClientItem {
+export interface MessageClientItem<T = any> {
   id: string
   type: string
-  data:
-    | MessageTTSDataItem
-    | MessageMotionDataItem
-    | MessageWaitDataItem
-    | MessageMorningDataItem
+  data: T
   timestamp: string
   source: 'pilot' | 'humanoid'
 }
 
 export interface WebsocketMessageMap {
-  tts: MessageClientItem
-  motion: MessageClientItem
-  wait: MessageClientItem
-  text: MessageClientItem
-  morning: MessageClientItem
-  publish_status: { data: MessagePublishStatusDataItem }
+  action: MessageClientItem<MessageActionDataItem>
+  thinking: MessageClientItem<MessageThinkingDataItem>
+  publish_status: MessageClientItem<MessagePublishStatusDataItem>
   open: { type: 'open' }
 }
 
